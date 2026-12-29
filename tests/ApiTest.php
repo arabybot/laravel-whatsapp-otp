@@ -14,7 +14,7 @@ final class ApiTest extends TestCase
         $id = $this->postJson('/api/login/send', ['phone' => '0100 123 4567', 'language' => 'ar'])->assertOk()->assertJson(['phone' => '+201001234567', 'expires_in' => 300])->json('request_id');
         $otp->assertSentTo('+201001234567');
 
-        $this->postJson('/api/login/check', ['request_id' => $id, 'code' => '000000'])->assertStatus(422)->assertJson(['reason' => 'wrong', 'attempts_remaining' => 4]);
+        $this->postJson('/api/login/check', ['request_id' => $id, 'code' => '000000', 'language' => 'ar'])->assertStatus(422)->assertJson(['reason' => 'wrong', 'attempts_remaining' => 4, 'message' => 'هذا الرمز غير صحيح.']);
         $token = $this->postJson('/api/login/check', ['request_id' => $id, 'code' => '123456', 'device' => 'Pixel 9'])
             ->assertOk()->assertJsonPath('user.phone', '+201001234567')->json('token');
         self::assertIsString($token);

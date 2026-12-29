@@ -62,7 +62,7 @@ Route::whatsappLoginApi();
 | Call | Send | Answer |
 | --- | --- | --- |
 | `POST /api/login/send` | `phone`, `language` (`ar` or `en`) | `request_id`, `phone`, `expires_in` |
-| `POST /api/login/check` | `request_id`, `code`, `device` | `token`, `user` |
+| `POST /api/login/check` | `request_id`, `code`, `device`, `language` | `token`, `user` |
 
 A refusal has the shape of Laravel's validation errors, and a `reason`: `wrong` with `attempts_remaining`, `expired`, `too_many`,
 `country`, `not_sent`, or `wait` with `retry_after`. A Flutter screen for the other end is in
